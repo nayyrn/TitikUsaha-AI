@@ -1,22 +1,20 @@
 
 # TitikUsaha — AI Recommendation System
 
-**Vistara Team | Infinite Learning 
+**Vistara Team | Infinite Learning | Massive Challenge 2026**
 
 Temukan Titik, Kembangkan Usaha.
 
 ## Project Overview
 
-TitikUsaha merupakan platform rekomendasi lokasi usaha berbasis data dan AI yang membantu calon pelaku usaha dan UMKM dalam menemukan serta membandingkan lokasi sesuai kebutuhan bisnis.
+TitikUsaha merupakan platform rekomendasi lokasi usaha berbasis data dan AI yang membantu calon pelaku usaha dan UMKM menemukan serta membandingkan lokasi sesuai kebutuhan bisnis.
 
 Sistem menggunakan pendekatan Hybrid Recommendation System dengan menggabungkan K-Means Clustering dan Weighted Scoring.
 
 ## Dataset
 
-Dataset yang digunakan mencakup:
-
 - 2.147 kandidat lokasi
-- 87 kolom pada master dataset
+- 87 kolom master dataset
 - 10 kategori usaha
 - 5 kategori target pelanggan
 - 3 preferensi lokasi
@@ -32,30 +30,23 @@ K-Means merupakan algoritma Unsupervised Machine Learning yang digunakan untuk m
 
 Model dilatih menggunakan 9 fitur dengan konfigurasi akhir 4 cluster.
 
-Hasil clustering digunakan untuk membantu diversifikasi alternatif lokasi pada sistem rekomendasi.
+Hasil clustering digunakan untuk membantu diversifikasi alternatif lokasi pada sistem rekomendasi dengan toleransi selisih skor 0.20 poin.
 
 ### Weighted Scoring
 
-Weighted Scoring digunakan untuk menghitung tingkat kecocokan lokasi berdasarkan profil pengguna, meliputi:
+Weighted Scoring digunakan untuk menghitung tingkat kecocokan lokasi berdasarkan:
 
 - Jenis usaha
 - Target pelanggan
 - Preferensi lokasi
 
-Kombinasi kedua metode menghasilkan rekomendasi lokasi yang dipersonalisasi berdasarkan kebutuhan pengguna.
+Kombinasi kedua metode menghasilkan rekomendasi lokasi berdasarkan profil usaha pengguna.
 
 ## Main Features
 
-### Explore Location
-
-- Scoring berdasarkan 10 kategori usaha
-- Label potensi lokasi
-- Filter kategori dan wilayah
-- Pagination
-
 ### AI Match
 
-- Rekomendasi 6 kandidat lokasi
+- Enam rekomendasi kandidat lokasi
 - Match Score dengan skala 0–10
 - Label kecocokan
 - Highlight karakteristik lokasi
@@ -65,7 +56,7 @@ Kombinasi kedua metode menghasilkan rekomendasi lokasi yang dipersonalisasi berd
 
 - Perbandingan 2–3 lokasi
 - Perbandingan karakteristik lingkungan
-- Kelebihan dan kekurangan lokasi
+- Analisis kelebihan dan kekurangan lokasi
 - Rekomendasi AI beserta alasan
 
 ## Model Information
@@ -74,7 +65,7 @@ Kombinasi kedua metode menghasilkan rekomendasi lokasi yang dipersonalisasi berd
 |---|---|
 | Algorithm | K-Means Clustering |
 | Learning Type | Unsupervised Learning |
-| Training Data | 2.147 locations |
+| Training Data | 2,147 locations |
 | Training Features | 9 features |
 | Number of Clusters | 4 |
 | Random State | 42 |
@@ -82,6 +73,18 @@ Kombinasi kedua metode menghasilkan rekomendasi lokasi yang dipersonalisasi berd
 | Silhouette Score | 0.1451 |
 | Model Format | Joblib |
 | Scikit-learn Version | 1.9.1 |
+
+### Training Features
+
+1. Total aktivitas dalam radius 500 meter
+2. Sekolah dalam radius 500 meter
+3. Kampus dalam radius 500 meter
+4. Pasar dalam radius 500 meter
+5. Fasilitas kesehatan dalam radius 500 meter
+6. Halte TransJakarta dalam radius 500 meter
+7. Jarak jalan terdekat
+8. Parkir dalam radius 500 meter
+9. Lebar jalan hasil imputasi
 
 ### Cluster Distribution
 
@@ -95,19 +98,16 @@ Kombinasi kedua metode menghasilkan rekomendasi lokasi yang dipersonalisasi berd
 
 The final model is stored in `models/kmeans_A_k4.joblib`.
 
-The B scenario model is included for experimental comparison and is not used as the final production model.
+The model `kmeans_B_k2.joblib` is included for experimental comparison and is not used by the final recommendation engine.
 
-## Model Evaluation
+## Model Development and Evaluation
 
-The model development process includes:
-
-- Feature selection
 - Data preprocessing
+- Feature selection
 - Log transformation
-- Feature scaling
+- Standard scaling
 - K-Means training
-- Cluster evaluation
-- Cluster profiling
+- Cluster evaluation and profiling
 - Model serialization
 - Hybrid recommendation evaluation
 - Recommendation diversity evaluation
@@ -120,14 +120,14 @@ Evaluation metrics:
 - Calinski-Harabasz Index
 - Adjusted Rand Index
 
-Previous local validation results:
+### Local Testing Results
 
 | Testing | Result |
 |---|---|
-| User Profile Validation | 350/350 |
-| Top Recommendation Retention | 350/350 |
-| API Functional Testing | 52/52 |
-| Explore Filter Testing | Passed |
+| Dataset Validation | Passed |
+| Model Loading | Passed |
+| User Profile Combinations | 350 |
+| API Functional Testing | 52/52 Passed |
 
 Functional testing results do not represent prediction accuracy or business success rates.
 
@@ -142,7 +142,6 @@ Functional testing results do not represent prediction accuracy or business succ
 - Uvicorn
 - Pydantic
 - OpenPyXL
-- Gradio
 
 ## Repository Structure
 
@@ -153,9 +152,6 @@ TitikUsaha-AI/
 ├── models/
 │   ├── kmeans_A_k4.joblib
 │   └── kmeans_B_k2.joblib
-├── exports/
-│   ├── DATA_EXPLORE_SCORE_WEB.xlsx
-│   └── DATA_EXPLORE_SCORE_WEB_FINAL.xlsx
 ├── api.py
 ├── engine.py
 ├── hybrid_engine.py
@@ -169,14 +165,9 @@ TitikUsaha-AI/
 ├── ml_score_analysis.py
 ├── ml_scoring_experiment.py
 ├── ml_scoring_v2.py
-├── export_explore_scores.py
-├── finalize_explore_scores.py
-├── app_gradio_v2.py
 ├── test_api_v2.py
 ├── test_data.py
-├── test_explore_filter.py
 ├── requirements.txt
-├── requirements-demo.txt
 ├── .gitignore
 └── README.md
 ```
@@ -203,16 +194,24 @@ Install dependencies:
 python -m pip install -r requirements.txt
 ```
 
+Check dependencies:
+
+```powershell
+python -m pip check
+```
+
 ## Running the AI Backend
 
 ```powershell
-python -m uvicorn api:app --port 8001
+python -m uvicorn api:app --host 127.0.0.1 --port 8001
 ```
 
-API documentation:
+Local API documentation:
 
 - Swagger UI: http://127.0.0.1:8001/docs
 - Health Check: http://127.0.0.1:8001/health
+
+The backend must be running before accessing these URLs.
 
 ## API Endpoints
 
@@ -236,27 +235,13 @@ API documentation:
 }
 ```
 
-## Running the Gradio Demo
+### Compare Location Request
 
-Install additional demo dependencies:
-
-```powershell
-python -m pip install -r requirements-demo.txt
-```
-
-Keep the FastAPI backend running and open a separate terminal:
-
-```powershell
-python app_gradio_v2.py
-```
-
-Local demo:
-
-http://127.0.0.1:7860
+Use the same business profile and add `selected_location_ids` containing two or three unique location IDs from `allowed_compare_location_ids` returned by the recommendation endpoint.
 
 ## Running API Tests
 
-With the backend running:
+Keep the backend running on port 8001 and execute the following command in a separate terminal:
 
 ```powershell
 python test_api_v2.py
@@ -266,7 +251,7 @@ python test_api_v2.py
 
 The Joblib file is a serialized binary model and cannot be previewed directly using a text editor.
 
-Load the trusted model included in this repository using Python:
+The trained model can be loaded using Python:
 
 ```python
 import joblib
@@ -280,10 +265,16 @@ print(package["silhouette_score"])
 print(package["model"])
 ```
 
+The dataset and trained model are already included in this repository. Retraining is not required to run the AI backend.
+
+Only load Joblib files from trusted sources.
+
+Dataset usage and distribution must comply with the applicable source permissions.
+
 ## Limitations
 
 - Geographic coverage is currently limited to Central Jakarta and South Jakarta.
-- Recommendations depend on the availability and quality of the dataset.
+- Recommendations depend on dataset availability and quality.
 - Cluster separation is relatively weak based on the Silhouette Score.
 - Match Score represents relative suitability, not the probability of business success.
 - Competitor information is limited to available recorded data.
@@ -296,4 +287,3 @@ Vistara Team
 Massive Challenge — Infinite Learning 2026
 
 **TitikUsaha — Temukan Titik, Kembangkan Usaha.**
- 

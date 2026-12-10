@@ -8,9 +8,19 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+.pytest_cache/
 
-# Gradio local files
+# Gradio demo
 .gradio/
+/app_gradio.py
+/app_gradio_v2.py
+/requirements-demo.txt
+
+# Explore Location
+/exports/
+/export_explore_scores.py
+/finalize_explore_scores.py
+/test_explore_filter.py
 
 # Environment variables and credentials
 .env
@@ -38,9 +48,3 @@ Thumbs.db
 
 # Logs
 *.log
-
-# Python testing cache
-.pytest_cache/
-
-# Legacy Gradio V1
-/app_gradio.py
