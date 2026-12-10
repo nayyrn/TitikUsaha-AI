@@ -1,0 +1,46 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Gradio local files
+.gradio/
+
+# Environment variables and credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Temporary files
+cors_test.html
+~$*
+*.tmp
+
+# Archive files
+*.zip
+*.rar
+*.7z
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Python testing cache
+.pytest_cache/
+
+# Legacy Gradio V1
+/app_gradio.py
