@@ -1,20 +1,22 @@
 
-# TitikUsaha — AI Recommendation System
+# TitikUsaha — Sistem Rekomendasi Lokasi Usaha Berbasis AI
 
-**Vistara Team | Infinite Learning | Massive Challenge 2026**
+**Tim Vistara | Infinite Learning | Massive Challenge 2026**
 
 Temukan Titik, Kembangkan Usaha.
 
-## Project Overview
+## Gambaran Umum Proyek
 
-TitikUsaha merupakan platform rekomendasi lokasi usaha berbasis data dan AI yang membantu calon pelaku usaha dan UMKM menemukan serta membandingkan lokasi sesuai kebutuhan bisnis.
+TitikUsaha merupakan platform rekomendasi lokasi usaha berbasis data dan AI yang membantu calon pelaku usaha dan UMKM dalam menemukan serta membandingkan lokasi sesuai kebutuhan bisnis.
 
 Sistem menggunakan pendekatan Hybrid Recommendation System dengan menggabungkan K-Means Clustering dan Weighted Scoring.
 
 ## Dataset
 
+Dataset yang digunakan dalam pengembangan sistem mencakup:
+
 - 2.147 kandidat lokasi
-- 87 kolom master dataset
+- 87 kolom pada master dataset
 - 10 kategori usaha
 - 5 kategori target pelanggan
 - 3 preferensi lokasi
@@ -22,116 +24,120 @@ Sistem menggunakan pendekatan Hybrid Recommendation System dengan menggabungkan 
 
 Dataset mencakup karakteristik lingkungan, demografi, aktivitas sekitar, fasilitas publik, aksesibilitas, transportasi, dan kompetitor usaha.
 
-## AI Methodology
+## Metode Pengembangan AI
 
 ### K-Means Clustering
 
 K-Means merupakan algoritma Unsupervised Machine Learning yang digunakan untuk mengelompokkan lokasi berdasarkan kemiripan karakteristiknya.
 
-Model dilatih menggunakan 9 fitur dengan konfigurasi akhir 4 cluster.
+Model dilatih menggunakan 9 fitur dengan konfigurasi akhir sebanyak 4 cluster.
 
-Hasil clustering digunakan untuk membantu diversifikasi alternatif lokasi pada sistem rekomendasi dengan toleransi selisih skor 0.20 poin.
+Hasil clustering digunakan untuk membantu diversifikasi alternatif lokasi pada sistem rekomendasi dengan toleransi selisih skor sebesar 0,20 poin.
 
 ### Weighted Scoring
 
-Weighted Scoring digunakan untuk menghitung tingkat kecocokan lokasi berdasarkan:
+Weighted Scoring merupakan metode penilaian berbobot yang digunakan untuk menghitung tingkat kecocokan lokasi berdasarkan profil pengguna, meliputi:
 
 - Jenis usaha
 - Target pelanggan
 - Preferensi lokasi
 
-Kombinasi kedua metode menghasilkan rekomendasi lokasi berdasarkan profil usaha pengguna.
+Kombinasi K-Means Clustering dan Weighted Scoring menghasilkan rekomendasi lokasi berdasarkan profil usaha pengguna sekaligus mempertimbangkan keberagaman karakteristik lokasi.
 
-## Main Features
+## Fitur Utama AI
 
 ### AI Match
 
-- Enam rekomendasi kandidat lokasi
-- Match Score dengan skala 0–10
-- Label kecocokan
-- Highlight karakteristik lokasi
-- Diversifikasi rekomendasi berbasis clustering
+- Menghasilkan enam rekomendasi kandidat lokasi.
+- Menampilkan Match Score dengan skala 0–10.
+- Menampilkan label kecocokan lokasi.
+- Memberikan informasi karakteristik dan alasan rekomendasi lokasi.
+- Mempertimbangkan keberagaman rekomendasi berdasarkan hasil clustering.
 
 ### Compare Location
 
-- Perbandingan 2–3 lokasi
-- Perbandingan karakteristik lingkungan
-- Analisis kelebihan dan kekurangan lokasi
-- Rekomendasi AI beserta alasan
+- Membandingkan dua hingga tiga lokasi.
+- Menampilkan perbandingan karakteristik lingkungan.
+- Memberikan informasi kelebihan dan kekurangan lokasi.
+- Memberikan rekomendasi AI beserta alasannya.
 
-## Model Information
+## Informasi Model
 
-| Parameter | Value |
+| Parameter | Keterangan |
 |---|---|
-| Algorithm | K-Means Clustering |
-| Learning Type | Unsupervised Learning |
-| Training Data | 2,147 locations |
-| Training Features | 9 features |
-| Number of Clusters | 4 |
+| Algoritma | K-Means Clustering |
+| Jenis pembelajaran | Unsupervised Learning |
+| Jumlah data training | 2.147 lokasi |
+| Jumlah fitur training | 9 fitur |
+| Jumlah cluster | 4 cluster |
 | Random State | 42 |
 | N-init | 20 |
-| Silhouette Score | 0.1451 |
-| Model Format | Joblib |
-| Scikit-learn Version | 1.9.1 |
+| Silhouette Score | 0,1451 |
+| Format model | Joblib (.joblib) |
+| Versi Scikit-learn | 1.9.1 |
 
-### Training Features
+### Fitur Training Model
 
-1. Total aktivitas dalam radius 500 meter
-2. Sekolah dalam radius 500 meter
-3. Kampus dalam radius 500 meter
-4. Pasar dalam radius 500 meter
-5. Fasilitas kesehatan dalam radius 500 meter
-6. Halte TransJakarta dalam radius 500 meter
-7. Jarak jalan terdekat
-8. Parkir dalam radius 500 meter
-9. Lebar jalan hasil imputasi
+1. Total aktivitas dalam radius 500 meter.
+2. Jumlah sekolah dalam radius 500 meter.
+3. Jumlah kampus dalam radius 500 meter.
+4. Jumlah pasar dalam radius 500 meter.
+5. Jumlah fasilitas kesehatan dalam radius 500 meter.
+6. Jumlah halte TransJakarta dalam radius 500 meter.
+7. Jarak jalan terdekat.
+8. Jumlah titik parkir dalam radius 500 meter.
+9. Lebar jalan hasil imputasi.
 
-### Cluster Distribution
+### Distribusi Cluster
 
-| Cluster | Total Locations |
+| Cluster | Jumlah Lokasi |
 |---|---:|
 | Cluster 0 | 455 |
 | Cluster 1 | 379 |
 | Cluster 2 | 489 |
 | Cluster 3 | 824 |
-| Total | 2147 |
+| Total | 2.147 |
 
-The final model is stored in `models/kmeans_A_k4.joblib`.
+Model final yang digunakan dalam sistem rekomendasi tersimpan pada file `models/kmeans_A_k4.joblib`.
 
-The model `kmeans_B_k2.joblib` is included for experimental comparison and is not used by the final recommendation engine.
+Model `kmeans_B_k2.joblib` disertakan sebagai model eksperimen untuk keperluan perbandingan dan evaluasi, bukan sebagai model yang digunakan pada sistem rekomendasi final.
 
-## Model Development and Evaluation
+## Tahapan Pengembangan dan Evaluasi Model
 
-- Data preprocessing
-- Feature selection
-- Log transformation
-- Standard scaling
-- K-Means training
-- Cluster evaluation and profiling
-- Model serialization
-- Hybrid recommendation evaluation
-- Recommendation diversity evaluation
-- API functional testing
+Pengembangan sistem AI dilakukan melalui beberapa tahapan berikut:
 
-Evaluation metrics:
+1. Seleksi fitur.
+2. Preprocessing data.
+3. Transformasi logaritmik.
+4. Standardisasi fitur.
+5. Training model K-Means.
+6. Evaluasi dan analisis karakteristik cluster.
+7. Penyimpanan model.
+8. Evaluasi sistem rekomendasi hybrid.
+9. Evaluasi keberagaman rekomendasi.
+10. Pengujian fungsional API.
 
-- Silhouette Score
-- Davies-Bouldin Index
-- Calinski-Harabasz Index
-- Adjusted Rand Index
+### Metrik Evaluasi
 
-### Local Testing Results
+Metrik yang digunakan dalam proses evaluasi model meliputi:
 
-| Testing | Result |
+- Silhouette Score.
+- Davies-Bouldin Index.
+- Calinski-Harabasz Index.
+- Adjusted Rand Index untuk mengukur stabilitas hasil clustering.
+
+### Hasil Pengujian Lokal
+
+| Pengujian | Hasil |
 |---|---|
-| Dataset Validation | Passed |
-| Model Loading | Passed |
-| User Profile Combinations | 350 |
-| API Functional Testing | 52/52 Passed |
+| Validasi dataset | Berhasil |
+| Pemuatan ulang model | Berhasil |
+| Kombinasi profil pengguna dalam evaluasi | 350 kombinasi |
+| Pengujian fungsional API | 52/52 berhasil |
 
-Functional testing results do not represent prediction accuracy or business success rates.
+Hasil pengujian fungsional menunjukkan bahwa sistem dapat menjalankan fungsi yang diuji sesuai rancangan. Hasil tersebut bukan merupakan persentase akurasi model maupun tingkat keberhasilan usaha.
 
-## Technology Stack
+## Teknologi yang Digunakan
 
 - Python
 - Scikit-learn
@@ -143,7 +149,7 @@ Functional testing results do not represent prediction accuracy or business succ
 - Pydantic
 - OpenPyXL
 
-## Repository Structure
+## Struktur Repository
 
 ```text
 TitikUsaha-AI/
@@ -172,57 +178,61 @@ TitikUsaha-AI/
 └── README.md
 ```
 
-## Installation
+## Instalasi
 
-Python 3.14.7 was used in the local testing environment.
+Versi Python yang digunakan dalam pengembangan dan pengujian lokal adalah Python 3.14.7.
 
-Create a virtual environment:
+Buat virtual environment:
 
 ```powershell
 python -m venv .venv
 ```
 
-Activate the virtual environment on Windows:
+Aktifkan virtual environment pada Windows:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+Instal seluruh library yang dibutuhkan:
 
 ```powershell
 python -m pip install -r requirements.txt
 ```
 
-Check dependencies:
+Periksa kompatibilitas library:
 
 ```powershell
 python -m pip check
 ```
 
-## Running the AI Backend
+## Menjalankan Backend AI
+
+Jalankan perintah berikut melalui terminal:
 
 ```powershell
 python -m uvicorn api:app --host 127.0.0.1 --port 8001
 ```
 
-Local API documentation:
+Setelah backend berhasil dijalankan, dokumentasi dan status API dapat diakses melalui:
 
 - Swagger UI: http://127.0.0.1:8001/docs
 - Health Check: http://127.0.0.1:8001/health
 
-The backend must be running before accessing these URLs.
+Alamat tersebut merupakan alamat lokal dan hanya dapat diakses ketika backend sedang berjalan pada perangkat yang digunakan.
 
-## API Endpoints
+## Endpoint API
 
-| Method | Endpoint | Description |
+| Metode | Endpoint | Keterangan |
 |---|---|---|
-| GET | / | API information |
-| GET | /health | Backend health check |
-| POST | /recommend | Personalized recommendations |
-| POST | /compare | Location comparison |
+| GET | / | Informasi layanan API |
+| GET | /health | Pemeriksaan status backend |
+| POST | /recommend | Rekomendasi lokasi berdasarkan profil pengguna |
+| POST | /compare | Perbandingan lokasi usaha |
 
-### Example Recommendation Request
+### Contoh Request Rekomendasi
+
+Endpoint `POST /recommend` menerima input profil usaha dalam format JSON berikut:
 
 ```json
 {
@@ -235,23 +245,31 @@ The backend must be running before accessing these URLs.
 }
 ```
 
-### Compare Location Request
+### Request Perbandingan Lokasi
 
-Use the same business profile and add `selected_location_ids` containing two or three unique location IDs from `allowed_compare_location_ids` returned by the recommendation endpoint.
+Endpoint `POST /compare` menggunakan profil usaha yang sama dengan menambahkan parameter `selected_location_ids`.
 
-## Running API Tests
+Parameter tersebut berisi dua atau tiga ID lokasi unik yang berasal dari `allowed_compare_location_ids` pada hasil rekomendasi sebelumnya.
 
-Keep the backend running on port 8001 and execute the following command in a separate terminal:
+Dokumentasi mengenai struktur input dan output API dapat dilihat melalui Swagger UI.
+
+## Pengujian API
+
+Pastikan backend berjalan pada port 8001.
+
+Buka terminal baru, kemudian jalankan:
 
 ```powershell
 python test_api_v2.py
 ```
 
-## Loading the Trained Model
+Pengujian mencakup pemeriksaan status backend, rekomendasi lokasi, perbandingan lokasi, validasi input, dan penanganan kesalahan.
 
-The Joblib file is a serialized binary model and cannot be previewed directly using a text editor.
+## Mengakses Model Hasil Training
 
-The trained model can be loaded using Python:
+File model dengan format `.joblib` merupakan file binary hasil serialisasi model Machine Learning sehingga tidak dapat ditampilkan secara langsung melalui text editor.
+
+Model dapat dimuat menggunakan Python dan library Joblib melalui kode berikut:
 
 ```python
 import joblib
@@ -265,24 +283,24 @@ print(package["silhouette_score"])
 print(package["model"])
 ```
 
-The dataset and trained model are already included in this repository. Retraining is not required to run the AI backend.
+Dataset dan model hasil training telah disertakan dalam repository ini sehingga training ulang tidak diperlukan untuk menjalankan backend AI.
 
-Only load Joblib files from trusted sources.
+Pastikan file Joblib hanya dimuat dari sumber yang tepercaya.
 
-Dataset usage and distribution must comply with the applicable source permissions.
+Penggunaan dan distribusi dataset harus mengikuti ketentuan serta izin dari sumber data yang digunakan.
 
-## Limitations
+## Keterbatasan Sistem
 
-- Geographic coverage is currently limited to Central Jakarta and South Jakarta.
-- Recommendations depend on dataset availability and quality.
-- Cluster separation is relatively weak based on the Silhouette Score.
-- Match Score represents relative suitability, not the probability of business success.
-- Competitor information is limited to available recorded data.
-- Real-world business outcome validation is still required.
+- Cakupan wilayah saat ini terbatas pada Jakarta Pusat dan Jakarta Selatan.
+- Hasil rekomendasi bergantung pada ketersediaan dan kualitas dataset.
+- Pemisahan antarcluster masih relatif lemah berdasarkan nilai Silhouette Score.
+- Match Score merupakan indikator kecocokan relatif, bukan probabilitas atau jaminan keberhasilan usaha.
+- Informasi kompetitor terbatas pada data usaha yang tercatat.
+- Validasi terhadap hasil keberhasilan usaha di dunia nyata masih diperlukan.
 
-## Developed By
+## Pengembang
 
-Vistara Team
+Tim Vistara
 
 Massive Challenge — Infinite Learning 2026
 
